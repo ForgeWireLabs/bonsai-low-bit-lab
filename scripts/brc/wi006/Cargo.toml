@@ -1,0 +1,11 @@
+[package]
+name = "brc-synthetic-recurrence"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+# Deliberately dependency-free, offline and incapable of loading a model.

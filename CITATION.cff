@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this source snapshot, cite the versioned release."
+title: "Bonsai Low-Bit Lab curated model-free references"
+version: 0.1.0
+date-released: 2026-12-01
+license: Apache-2.0
+authors:
+  - name: "Jeremy Shows"
+    affiliation: "ForgeWire Labs"

@@ -1,0 +1,3 @@
+# Separate runner for the pytest-specific selective-precision v2 test module.
+# Keep this out of the pinned RepoPact Core environment.
+pytest==9.0.3

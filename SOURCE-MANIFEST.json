@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "project": "Bonsai Low-Bit Lab curated model-free references",
+  "version": "0.1.0",
+  "status": "released",
+  "license": "Apache-2.0",
+  "public_repository": "https://github.com/ForgeWireLabs/bonsai-low-bit-lab",
+  "release_tag": "v0.1.0",
+  "author": "Jeremy Shows, ForgeWire Labs",
+  "source_revision": "518110a23cc7ee083f71004f37ae850af0c46b1d",
+  "files": [
+    {"path":"scripts/brc/wi006/Cargo.toml","sha256":"290312a688f4b81166a4460130941b9dc6567d7120e604588628239b59691fa9"},
+    {"path":"scripts/brc/wi006/src/lib.rs","sha256":"975e3f3b8d913c0ba25cac13721f662599fef43178689e739707e1e4721547bb"},
+    {"path":"scripts/brc/wi006/reference_oracle.py","sha256":"4b5d13e6446682ec270d61ddab602064c6b26479763dcc9c9ad5e11510f4ba5d"},
+    {"path":"scripts/brc/wi006/verify_synthetic_math.py","sha256":"04cef712153e49b5ef2217ac0526c08a6cc65a254a2bb44182e2811d74b64c07"},
+    {"path":"scripts/brc/wi006/test_reference_oracle.py","sha256":"d757dfa8ce237bd9fe99ad67d30b520ec48500882fc3be0cf8f48376ce861bc5"},
+    {"path":"scripts/weight_space/pq2_synthetic_fixture.py","sha256":"36cd04c0cd573b1ecec4d142b8f3c9e90430c42e05b6e775ba45425847d3fe00"},
+    {"path":"scripts/weight_space/test_pq2_synthetic.py","sha256":"f2656fb45b6ce7a669723d5608477f23297ae386724e7bd723b24316110b6d1a"},
+    {"path":"scripts/weight_space/selective_precision_reference.py","sha256":"6ede6f5984c0b37a7d0dfaf8ad2642fb5ca88746fcf758e36f5df070a0475458"},
+    {"path":"scripts/weight_space/test_selective_precision_reference.py","sha256":"29f260feb4edbd7a8bc230ca6f8f3927007a431647c806f69bd230218ffcc780"},
+    {"path":"scripts/weight_space/selective_precision_v2.py","sha256":"1c8fa6e1638c94af8e3fd009949af619d501820b1e34a7c0a2f6c7fdbc51af38"},
+    {"path":"scripts/weight_space/test_selective_precision_v2.py","sha256":"9f78274213678facb54469bf9c3e73510a8dd4fe1cd0b131ad2ab3f4b742d057"},
+    {"path":"scripts/weight_space/requirements-pytest.txt","sha256":"bba84485117dd2d0244e6efb570c24844468a857390a4525b04e928125f7440d"}
+  ]
+}
