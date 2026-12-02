@@ -119,19 +119,26 @@ class ManifestTests(unittest.TestCase):
     def _valid(self):
         return ref.create_sidecar([ref.CorrectionEntry(0, 0, 0.125)])
 
+    def test_reference_manifest_names_required_contract_fields(self):
+        manifest, payload = self._valid()
+        for name in ("base_model", "runtime", "target", "transform", "numeric", "payload", "application", "digests"):
+            self.assertIn(name, manifest)
+        self.assertEqual(manifest["numeric"]["correction_input_dtype"],
+                         "float32-pre-PQ2_0-activation-quantization")
+        self.assertEqual(ref.validate_manifest(manifest, payload), [ref.CorrectionEntry(0, 0, 0.125)])
+
     def test_versioned_json_schema_is_closed_and_names_required_contract_fields(self):
         root = Path(__file__).resolve().parents[2]
-        schema = json.loads((root / "docs" / "weight-space-programming" /
-                             "selective-precision-sidecar-v1.schema.json").read_text(encoding="utf-8"))
+        schema_path = root / "docs" / "weight-space-programming" / "selective-precision-sidecar-v1.schema.json"
+        if not schema_path.exists():
+            self.skipTest("Internal versioned JSON schema is not included in the curated public snapshot")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
         self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
         self.assertFalse(schema["additionalProperties"])
         for name in ("base_model", "runtime", "target", "transform", "numeric", "payload", "application", "digests"):
             self.assertIn(name, schema["required"])
             self.assertIn(name, schema["properties"])
         manifest, payload = self._valid()
-        self.assertEqual(manifest["numeric"]["correction_input_dtype"],
-                         "float32-pre-PQ2_0-activation-quantization")
-        self.assertEqual(ref.validate_manifest(manifest, payload), [ref.CorrectionEntry(0, 0, 0.125)])
         try:
             import jsonschema
         except ImportError:
