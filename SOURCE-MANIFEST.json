@@ -43,7 +43,7 @@
     },
     {
       "path": "scripts/weight_space/test_selective_precision_reference.py",
-      "sha256": "403edca6c895988788f20b89931f1c99dd690fe224f82b062fe994cc1762a4a3"
+      "sha256": "473d6229befbc193ade50ebc93592143e6ddef687c328dd6daac06b453d4c8d3"
     },
     {
       "path": "scripts/weight_space/selective_precision_v2.py",
@@ -58,5 +58,12 @@
       "sha256": "cb5cb08afb1f2f9a32dd16dcc4a1ea991433b4ee72012c8e1ab5f14767dd30de"
     }
   ],
-  "hash_basis": "SHA-256 of exact committed Git blob bytes, excluding Git object header; not checkout-transformed bytes"
+  "hash_basis": "SHA-256 of exact committed Git blob bytes, excluding Git object header; not checkout-transformed bytes",
+  "public_snapshot_adaptations": [
+    {
+      "path": "scripts/weight_space/test_selective_precision_reference.py",
+      "description": "Split standalone reference validation from internal schema conformance; explicitly skip schema-only test when excluded schema is absent. No private schema is distributed.",
+      "previous_public_blob": "c77ce4c0395a4cd02ad95ad87d4fa7a6b8bf5b39"
+    }
+  ]
 }
