@@ -1,6 +1,7 @@
 # Bonsai Low-Bit Lab: curated model-free references
 
-- **Version:** 0.1.1 (release candidate; not yet tagged)
+- **Version:** 0.1.1
+- **Release date:** 2026-12-02
 - **Previous release:** [v0.1.0](https://github.com/ForgeWireLabs/bonsai-low-bit-lab/releases/tag/v0.1.0) · 2026-12-01
 - **Author:** Jeremy Shows · ForgeWire Labs
 - **License:** Apache-2.0; see [`LICENSE`](LICENSE).
@@ -42,7 +43,14 @@ To check the 12 source digests without relying on checkout line endings, run fro
 python -c "import json,hashlib,subprocess; m=json.load(open('SOURCE-MANIFEST.json',encoding='utf-8')); bad=[f['path'] for f in m['files'] if hashlib.sha256(subprocess.check_output(['git','show','HEAD:'+f['path']])).hexdigest()!=f['sha256']]; print('manifest mismatches:',bad); raise SystemExit(bool(bad))"
 ```
 
-The v0.1.0 manifest recorded hashes matching CRLF-transformed bytes rather than the exact LF Git blobs (12/12). The v0.1.1 candidate corrects the manifest hash basis without rewriting the v0.1.0 tag. One public test file is separately adapted as described above; no reference implementation is changed. These checks do not execute models, download weights, validate historical performance, or reproduce research results.
+The v0.1.0 manifest recorded hashes matching CRLF-transformed bytes rather than the exact LF Git blobs (12/12). This v0.1.1 release corrects the manifest hash basis without rewriting the v0.1.0 tag. One public test file is separately adapted as described above; no reference implementation is changed. These checks do not execute models, download weights, validate historical performance, or reproduce research results.
+
+## v0.1.1 release notes
+
+- Corrected all 12 manifest SHA-256 values to cover exact committed Git blob bytes. The v0.1.0 values matched line-ending-converted bytes.
+- Adapted the public test to separate standalone reference validation from internal schema conformance. Because the internal schema is excluded, its schema-only test explicitly skips and is not counted as a pass.
+- The qualified candidate recorded 62 Python passes and one explicit skip, 20 offline Rust passes with zero doctests, and CFF 1.2.0 validation.
+- This release changes release metadata only. All 12 source files and LICENSE are byte-identical to qualified candidate 23b591e963a7b26986f677ce3d8213d3421b2d85; the reference implementations and source scope are unchanged.
 
 ## Citation
 
